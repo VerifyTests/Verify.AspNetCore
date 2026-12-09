@@ -110,7 +110,7 @@ public class HttpResultsTests
         {
             FileContent = TypedResults.File("the content"u8.ToArray(), "text/plain", "file.txt"),
             FileStream = TypedResults.Stream(new MemoryStream("the content"u8.ToArray()), "text/plain"),
-            PushStream = TypedResults.Stream((Stream _) => Task.CompletedTask, "text/plain"),
+            PushStream = TypedResults.Stream(_ => Task.CompletedTask, "text/plain"),
             PhysicalFile = TypedResults.PhysicalFile(ProjectFiles.target_txt, "text/plain"),
             VirtualFile = TypedResults.VirtualFile("target.txt", "text/plain")
         });
