@@ -8,7 +8,13 @@
         headers["receivedInput"] = input;
 
         var cookies = HttpContext.Response.Cookies;
-        cookies.Append("cookieKey", "cookieValue");
+        cookies.Append(
+            "cookieKey",
+            "cookieValue",
+            new()
+            {
+                Secure = true
+            });
 
         var items = new List<DataItem>
         {
