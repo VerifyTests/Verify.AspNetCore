@@ -61,7 +61,13 @@ public class MyController :
         headers["receivedInput"] = input;
 
         var cookies = HttpContext.Response.Cookies;
-        cookies.Append("cookieKey", "cookieValue");
+        cookies.Append(
+            "cookieKey",
+            "cookieValue",
+            new()
+            {
+                Secure = true
+            });
 
         var items = new List<DataItem>
         {
@@ -77,7 +83,7 @@ public class MyController :
     }
 }
 ```
-<sup><a href='/src/Tests/Snippets/MyController.cs#L1-L25' title='Snippet source file'>snippet source</a> | <a href='#snippet-MyController.cs' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Tests/Snippets/MyController.cs#L1-L31' title='Snippet source file'>snippet source</a> | <a href='#snippet-MyController.cs' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This test:
